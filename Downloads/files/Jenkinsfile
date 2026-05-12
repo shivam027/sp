@@ -1,0 +1,79 @@
+pipeline {
+    agent any
+
+    environment {
+        EC2_HOST     = credentials('ec2-host')          // e.g. ec2-xx-xx-xx-xx.compute-1.amazonaws.com
+        EC2_USER     = 'ec2-user'
+        SSH_KEY      = credentials('ec2-ssh-key')       // PEM key stored as Jenkins secret file
+        DEPLOY_DIR   = '/var/www/html'
+        DOCKER_IMAGE = 'shivampatel-portfolio'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    credentialsId: 'github-credentials',
+                    url: 'https://github.com/YOUR_USERNAME/portfolio.git'
+            }
+        }
+
+        stage('Lint / Validate') {
+            steps {
+                sh 'echo "Validating HTML..."'
+                sh 'which htmlhint && htmlhint index.html || echo "htmlhint not installed, skipping"'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh """
+                    docker build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} .
+                    docker tag ${DOCKER_IMAGE}:${BUILD_NUMBER} ${DOCKER_IMAGE}:latest
+                """
+            }
+        }
+
+        stage('Deploy to AWS EC2') {
+            steps {
+                sshagent(credentials: ['ec2-ssh-key']) {
+                    sh """
+                        # Copy files to EC2
+                        scp -o StrictHostKeyChecking=no index.html ${EC2_USER}@${EC2_HOST}:${DEPLOY_DIR}/
+
+                        # Restart nginx to pick up changes
+                        ssh -o StrictHostKeyChecking=no ${EC2_USER}@${EC2_HOST} '
+                            sudo systemctl reload nginx
+                            echo "Deployment successful at \$(date)"
+                        '
+                    """
+                }
+            }
+        }
+
+        stage('Health Check') {
+            steps {
+                sh """
+                    sleep 5
+                    STATUS=\$(curl -o /dev/null -s -w "%{http_code}" http://${EC2_HOST})
+                    if [ "\$STATUS" = "200" ]; then
+                        echo "✅ Site is live — HTTP \$STATUS"
+                    else
+                        echo "❌ Health check failed — HTTP \$STATUS"
+                        exit 1
+                    fi
+                """
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "🚀 Portfolio deployed successfully! Build #${BUILD_NUMBER}"
+        }
+        failure {
+            echo "💥 Deployment failed. Check the logs above."
+        }
+    }
+}

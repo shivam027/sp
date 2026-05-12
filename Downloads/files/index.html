@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Patel — DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #00d4a0;
+    --accent2: #00a87e;
+    --text: #f0f0f0;
+    --muted: #7a7a8c;
+    --muted2: #4e4e60;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,160,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,212,160,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  h1.hero-name span { color: var(--accent); }
+
+  .hero-role {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-size: 13px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .stat { display: flex; flex-direction: column; }
+
+  .stat-num {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--border2);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* DIVIDER between sections */
+  .full-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 4rem;
+  }
+
+  /* ABOUT / EXPERIENCE */
+  .experience-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4rem;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: rgba(0,212,160,0.04);
+    transition: width 0.3s;
+  }
+
+  .exp-item:hover::before { width: calc(100% + 8rem); }
+
+  .exp-role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .exp-bullets li {
+    color: var(--muted);
+    font-size: 12px;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+  }
+
+  .exp-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .exp-period {
+    font-size: 11px;
+    color: var(--muted2);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .exp-location {
+    font-size: 11px;
+    color: var(--muted2);
+    margin-top: 0.25rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .skill-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .tag:hover, .tag.accent {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,160,0.05);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.25s;
+  }
+
+  .cert-card:hover { border-color: var(--accent); }
+
+  .cert-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,212,160,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .cert-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .cert-issuer {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .edu-card:hover::after { width: 100%; }
+
+  .edu-degree {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-school {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-year {
+    font-size: 11px;
+    color: var(--muted2);
+  }
+
+  /* CONTACT */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .contact-row a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-row a:hover { color: var(--accent); }
+
+  .contact-row-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* DEVOPS PIPELINE SECTION */
+  .pipeline {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pipeline-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 1.5rem;
+  }
+
+  .pipeline-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .pipeline-step {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .pipeline-box {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    text-align: center;
+    transition: border-color 0.2s;
+    cursor: default;
+  }
+
+  .pipeline-box:hover { border-color: var(--accent); }
+
+  .pipeline-box-tool {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .pipeline-box-desc {
+    font-size: 10px;
+    color: var(--muted2);
+  }
+
+  .pipeline-arrow {
+    color: var(--accent);
+    font-size: 1rem;
+    padding: 0 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted2);
+  }
+
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-label { animation-delay: 0.1s; }
+  h1.hero-name { animation-delay: 0.2s; }
+  .hero-role { animation-delay: 0.3s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+  .hero-cta { animation-delay: 0.6s; }
+
+  /* TERMINAL BLINK */
+  .blink {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #home, section { padding: 5rem 1.5rem 3rem; }
+    .full-divider { margin: 0 1.5rem; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .pipeline-steps { flex-direction: column; align-items: stretch; }
+    .pipeline-arrow { transform: rotate(90deg); align-self: center; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">SP.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="max-width:100%; padding-top:0;">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-label">Available for opportunities</div>
+    <h1 class="hero-name">Shivam<br><span>Patel</span><span class="blink"></span></h1>
+    <div class="hero-role">Sr. DevOps Engineer · Cloud Architect · SRE</div>
+    <p class="hero-desc">
+      6+ years designing, automating, and optimizing cloud infrastructure and CI/CD pipelines across diverse industries. Expert in AWS, Kubernetes, Docker, and Infrastructure-as-Code — building scalable, secure, and highly available systems.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">25%</span>
+        <span class="stat-label">Cloud Cost Saved</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">35%</span>
+        <span class="stat-label">MTTR Reduction</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">55%</span>
+        <span class="stat-label">Deploy Speed ↑</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in touch →</a>
+      <a href="#experience" class="btn btn-ghost">View experience</a>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ABOUT / PIPELINE -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">// 01</span>
+    <h2 class="section-title">DevOps Pipeline</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-title">// Deployment Architecture — GitHub → Jenkins → AWS EC2 → GoDaddy</div>
+    <div class="pipeline-steps">
+      <div class="pipeline-step">
+        <div class="pipeline-box">
+          <div class="pipeline-box-tool">GitHub</div>
+          <div class="pipeline-box-desc">Source Control</div>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="pipeline-box">
+          <div class="pipeline-box-tool">Jenkins</div>
+          <div class="pipeline-box-desc">CI/CD Pipeline</div>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="pipeline-box">
+          <div class="pipeline-box-tool">Docker</div>
+          <div class="pipeline-box-desc">Containerize</div>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="pipeline-box">
+          <div class="pipeline-box-tool">AWS EC2</div>
+          <div class="pipeline-box-desc">Host & Deploy</div>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="pipeline-box">
+          <div class="pipeline-box-tool">GoDaddy</div>
+          <div class="pipeline-box-desc">Domain Forwarding</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p style="color: var(--muted); font-size: 13px; line-height: 1.9; max-width: 700px;">
+    DevOps Engineer with a proven track record of driving operational efficiency and reducing cloud costs through automation, resource optimization, and monitoring improvements. Passionate about building resilient infrastructure that teams can rely on.
+  </p>
+</section>
+
+<hr class="full-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">// 02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="experience-list">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Sr. DevOps Engineer</div>
+        <div class="exp-company">Task Impetus · Boston, MA</div>
+        <ul class="exp-bullets">
+          <li>Established cost monitoring and optimization strategies (spot instances, right-sizing, storage lifecycle policies), saving clients up to 25% in cloud spend.</li>
+          <li>Partnered with developers and architects to streamline release management, improving reliability and reducing post-deployment incidents.</li>
+          <li>Built centralized monitoring and alerting systems that reduced mean time to resolution (MTTR) by 35%.</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-period">Feb 2024 — Present</div>
+        <div class="exp-location">Boston, MA</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">DevOps Engineer</div>
+        <div class="exp-company">Kubefy · Pune, India</div>
+        <ul class="exp-bullets">
+          <li>Created Kubernetes clusters on GKE and AKS; used Firebase functions to deploy to Kubernetes on merge to master.</li>
+          <li>Added monitoring using Prometheus, Grafana, and kube-state-metrics for GKE cluster.</li>
+          <li>Implemented emailing service using NodeMailer.</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2021 — Dec 2022</div>
+        <div class="exp-location">Pune, India</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">DevOps Engineer</div>
+        <div class="exp-company">Diligenta (TCS) · Pune, India</div>
+        <ul class="exp-bullets">
+          <li>Built and maintained tools for deployment and monitoring, improving deployment speed by 55%.</li>
+          <li>Acted as Subject Matter Expert in deployment automation and owned all technical aspects of platform configuration.</li>
+          <li>Successfully set up multiple environments for various clients from scratch to production.</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-period">Dec 2019 — Oct 2021</div>
+        <div class="exp-location">Pune, India</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Release Engineer</div>
+        <div class="exp-company">Westpac (TCS) · Pune, India</div>
+        <ul class="exp-bullets">
+          <li>Handled deployment activities for 26 applications with 100% success rate of production deployments.</li>
+          <li>Provided deployment support resulting in zero downtime of applications.</li>
+          <li>Developed CI/CD pipeline for microservice architecture using Jenkins.</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-period">Oct 2018 — Nov 2019</div>
+        <div class="exp-location">Pune, India</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">// 03</span>
+    <h2 class="section-title">Technologies</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <div class="skill-card-title">Cloud Platforms</div>
+      <div class="skill-tags">
+        <span class="tag accent">AWS EC2</span>
+        <span class="tag accent">S3</span>
+        <span class="tag accent">RDS</span>
+        <span class="tag accent">EKS</span>
+        <span class="tag accent">Lambda</span>
+        <span class="tag accent">CloudFormation</span>
+        <span class="tag accent">CloudWatch</span>
+        <span class="tag">Azure AKS</span>
+        <span class="tag">App Services</span>
+        <span class="tag">Azure DevOps</span>
+        <span class="tag">GCP GKE</span>
+        <span class="tag">Cloud Run</span>
+        <span class="tag">Pub/Sub</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🔄</div>
+      <div class="skill-card-title">CI/CD & Automation</div>
+      <div class="skill-tags">
+        <span class="tag accent">Jenkins</span>
+        <span class="tag accent">GitHub</span>
+        <span class="tag accent">GitHub Actions</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">Maven</span>
+        <span class="tag">Nexus</span>
+        <span class="tag">Bitbucket</span>
+        <span class="tag">IaC</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🐳</div>
+      <div class="skill-card-title">Containers & Orchestration</div>
+      <div class="skill-tags">
+        <span class="tag accent">Docker</span>
+        <span class="tag accent">Kubernetes</span>
+        <span class="tag">Helm</span>
+        <span class="tag">Prometheus</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">ELK Stack</span>
+        <span class="tag">Stackdriver</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <div class="skill-card-title">Languages & Scripting</div>
+      <div class="skill-tags">
+        <span class="tag accent">Shell Scripting</span>
+        <span class="tag accent">Python</span>
+        <span class="tag accent">Bash</span>
+        <span class="tag">YAML</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <div class="skill-card-title">Tools & Practices</div>
+      <div class="skill-tags">
+        <span class="tag">Microservice Architecture</span>
+        <span class="tag">Cost Optimization</span>
+        <span class="tag">Chaos Engineering</span>
+        <span class="tag">Agile</span>
+        <span class="tag">JIRA</span>
+        <span class="tag">Kanban</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🏆</div>
+      <div class="skill-card-title">Certifications</div>
+      <div class="skill-tags">
+        <span class="tag accent">GCP Professional Cloud Architect</span>
+        <span class="tag accent">GCP Associate Cloud Engineer</span>
+        <span class="tag">Data Science — IIIT Bangalore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">// 04</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">MS in Information Technology</div>
+      <div class="edu-school">Clark University</div>
+      <div class="edu-year">Worcester, MA · Dec 2023</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">BE in Computer Science</div>
+      <div class="edu-school">RGTU</div>
+      <div class="edu-year">Indore, India · May 2018</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span style="font-size: 11px; color: var(--muted2); letter-spacing: 0.1em;">// Awards</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Beyond Excellence Award</div>
+          <div class="cert-issuer">Diligenta (TCS)</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⭐</div>
+        <div>
+          <div class="cert-name">Star of the Team Award</div>
+          <div class="cert-issuer">Diligenta (TCS)</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚡</div>
+        <div>
+          <div class="cert-name">On the Spot Award</div>
+          <div class="cert-issuer">Diligenta (TCS)</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">👏</div>
+        <div>
+          <div class="cert-name">Applause Award</div>
+          <div class="cert-issuer">Westpac (TCS)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">// 05</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>Let's build something reliable.</h3>
+      <p>
+        Open to new opportunities, consulting engagements, and collaboration on interesting infrastructure challenges. Whether you need to reduce cloud costs, improve deployment pipelines, or architect resilient systems — let's talk.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-row">
+          <div class="contact-row-icon">@</div>
+          <a href="mailto:patelshivam214@gmail.com">patelshivam214@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">☎</div>
+          <a href="tel:+919893036967">+91 98930 36967</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">in</div>
+          <a href="https://linkedin.com/in/shivam027" target="_blank" rel="noopener">linkedin.com/in/shivam027</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📍</div>
+          <span>Pune, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="background: var(--bg2); border: 1px solid var(--border); padding: 2rem;">
+        <div style="font-size: 10px; letter-spacing: 0.15em; color: var(--muted2); margin-bottom: 1.5rem; text-transform: uppercase;">// Quick facts</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+            <span style="color: var(--muted); font-size: 12px;">Status</span>
+            <span style="color: var(--accent); font-size: 12px;">● Available</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+            <span style="color: var(--muted); font-size: 12px;">Experience</span>
+            <span style="font-size: 12px;">6+ Years</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+            <span style="color: var(--muted); font-size: 12px;">Location</span>
+            <span style="font-size: 12px;">Pune, India</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+            <span style="color: var(--muted); font-size: 12px;">Focus</span>
+            <span style="font-size: 12px;">Cloud · DevOps · SRE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--muted); font-size: 12px;">Preferred Stack</span>
+            <span style="font-size: 12px;">AWS + K8s + Terraform</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Shivam Patel — Deployed via GitHub → Jenkins → AWS EC2</span>
+  <div style="display: flex; gap: 1.5rem;">
+    <a href="mailto:patelshivam214@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/shivam027" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .skill-card, .cert-card, .edu-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
